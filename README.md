@@ -16,18 +16,25 @@ All images and music are AI-generated; all Chinese text is burned in post (never
 |---|---|
 | `index.html` | Player page (pure HTML/CSS, no frameworks) served by GitHub Pages |
 | `poster.jpg` | Poster frame — the opening title shot (2.8 s): 「感谢流年 / 2026 · 岁末致流年」 |
-| [Release asset `ganxie_liunian_mv_1080p.mp4`](https://github.com/quant202602/ganxie-liunian-mv-220s/releases/latest/download/ganxie_liunian_mv_1080p.mp4) | 1920×1080 H.264/AAC master (3:39.83, 274 MB), streamed with HTTP Range requests from GitHub's release CDN |
+| [Release asset `ganxie_liunian_mv_1080p.mp4`](https://github.com/quant202602/ganxie-liunian-mv-220s/releases/latest/download/ganxie_liunian_mv_1080p.mp4) | 1920×1080 H.264/AAC master (3:39.83, 271.9 MB), streamed with HTTP Range requests from GitHub's release CDN; `latest` serves v1.1.0 |
 
 The video lives as a GitHub **Release asset** instead of inside the repository (GitHub blocks files over 100 MB), so the repo stays tiny while the CDN serves the stream. The page uses `preload="metadata"` and the MP4 has its `moov` atom at the front (`+faststart`), so playback starts quickly and seeking works.
 
 ## Spec
 
-| Picture | 1920×1080 (16:9), H.264 High@4.1 yuv420p, CRF 17 slow, 24 fps, 5276 frames, 219.833 s, 9.65 Mbit/s video, `+faststart`, 273,990,838 bytes |
+| Picture | 1920×1080 (16:9), H.264 High@4.1 yuv420p, CRF 17 slow, 24 fps, 5276 frames, 219.833 s, 9.57 Mbit/s video, `+faststart`, 271,925,993 bytes |
 |---|---|
 | Sound | AAC LC 320 kbit/s, 48 kHz stereo (316 kbit/s measured); EBU R128 I −14.0 LUFS, LRA 6.8 LU, true peak −1.4 dBFS (mastered WAV, trimmed 6.7 ms) |
 | Music | Mandarin cover 《感谢流年》 generated with ACE Music v1 Flash (original song "All My Seasons" arrangement, synthesized vocals); master `all_my_seasons_2026_cn_master.wav` |
 | Copy | Chinese, burned in with libass (Noto Serif CJK SC / Noto Sans CJK SC): opening title, 37 approved lyric lines, end card |
-| This repo | master v1.0.0, `ganxie_liunian_mv_1080p.mp4` (SHA-256 `075e20503cc1ca965f12620ff7742f34b0697f8e0d3932805e74e479d34febf2`) |
+| This repo | master v1.1.0 (current), `ganxie_liunian_mv_1080p.mp4` (SHA-256 `78dfa44cfb0b1dde9cda9e59ed4f0ce18c1725411ba365ca8dd1f12bde4d922f`); v1.0.0 is kept as an earlier release |
+
+## Versions
+
+| Release | Asset | Bytes | SHA-256 | Notes |
+|---|---|---|---|---|
+| [v1.1.0](https://github.com/quant202602/ganxie-liunian-mv-220s/releases/tag/v1.1.0) (current, `latest`) | `ganxie_liunian_mv_1080p.mp4` | 271,925,993 | `78dfa44cfb0b1dde9cda9e59ed4f0ce18c1725411ba365ca8dd1f12bde4d922f` | s07 retake (0:30.75–0:35.00): head upright on a natural neck under the umbrella; fixes the neck stretch at 0:34–0:35. Eleven WAN takes |
+| [v1.0.0](https://github.com/quant202602/ganxie-liunian-mv-220s/releases/tag/v1.0.0) | `ganxie_liunian_mv_1080p.mp4` | 273,990,838 | `075e20503cc1ca965f12620ff7742f34b0697f8e0d3932805e74e479d34febf2` | first master; ten WAN takes |
 
 ## On-screen copy
 
@@ -50,7 +57,7 @@ The lyric cues use the approved text unchanged. Last lyric ends at 212.40 s; the
 | Time | Shot | Section | What |
 |---|---|---|---|
 | 0:00–0:19 | s01–s03 | Intro | dawn desk and sketchbook; golden bird lifts off the page; she leaves the cottage (s03 WAN) |
-| 0:19–0:46 | s04–s09 | Verse 1 | calendar pages; pressed memories; blossom walk; umbrella rain; paper boat released; she thanks the golden bird |
+| 0:19–0:46 | s04–s09 | Verse 1 | calendar pages; pressed memories; blossom walk; umbrella rain (s07 WAN); paper boat released; she thanks the golden bird |
 | 0:46–1:11.25 | s10–s14 | Chorus 1 | four-season path (s10 WAN); storm from the porch; faded watercolor pages; hilltop with rising pages (s13 WAN); golden autumn lane |
 | 1:11.25–1:34.75 | s15–s18 | Interlude | piano; pages become paper birds; aerial four-season coast; sunrise shore (s18 WAN) |
 | 1:34.75–2:01.97 | s19–s24 | Verse 2 | curtain and sunlight; sun on her shoulder; rain-washed garden (s21 WAN); packing the suitcase (s23 WAN); doorway; down to the boat |
@@ -66,8 +73,9 @@ The lyric cues use the approved text unchanged. Last lyric ends at 212.40 s; the
 1. **Storyboard & plan** — 41 shots + 1 end card, cuts on the sung sections of the Mandarin cover.
 2. **Keyframes** — local ComfyUI FLUX.2-klein-4B (GGUF Q8, 4 steps, 1024×576); one reference portrait with `ReferenceLatent` for the 34 shots with the woman; all stills text-free.
 3. **Motion (LTX)** — local LTX-Video 2B 0.9.8 distilled, 1024×576, 65 frames, 24 fps, 8 steps, cfg 1.0, euler/simple, fixed-camera prompts, one gentle action per shot. Serial on an 8 GB GTX 1080; 40 clips in one batch (4499 s) plus the s20 test clip.
-4. **Motion (Wan 2.2 TI2V-5B retakes)** — ten shots were re-rendered from the same stills with `wan2.2_ti2v_5B_fp16` + 4-step DMD LoRA (`wan22_5b_4step_dmd_comfyui.safetensors`), 1024×576, 65 frames, 24 fps, 4 steps, cfg 1.0, euler/simple, shift 5.0 (10–12 min per clip; WanVAE decode falls back to tiling on the 8 GB card). The LTX takes had defects:
+4. **Motion (Wan 2.2 TI2V-5B retakes)** — eleven shots were re-rendered from the same stills with `wan2.2_ti2v_5B_fp16` + 4-step DMD LoRA (`wan22_5b_4step_dmd_comfyui.safetensors`), 1024×576, 65 frames, 24 fps, 4 steps, cfg 1.0, euler/simple, shift 5.0 (10–12 min per clip; WanVAE decode falls back to tiling on the 8 GB card). The LTX takes had defects:
    - **s03** — one arm stretched out toward the bird like rubber and both arms flung out.
+   - **s07** — she tilted her head back toward the sky and her neck stretched upward from 1.6 s (user report: neck looks strange at 0:34–0:35).
    - **s10** — the camera zoomed into her face, her mouth was smeared from 0.8 s, and the wide four-season landscape was lost.
    - **s13** — she spun to face the camera at 0.4 s, raised her hands to her head, strange face.
    - **s18** — she turned to a harsh gaunt profile from 1.6 s.
@@ -78,21 +86,21 @@ The lyric cues use the approved text unchanged. Last lyric ends at 212.40 s; the
    - **s39** — her eye rolled up and became a gray blob at 2.4 s.
    - **s41** — her face turned glassy at the start of the last second and her left eye showed a white dot (second LTX take).
 
-   WAN keeps the face, hands, neck and pose natural in all ten: the s03 take walks out with one arm low on the satchel and the free arm low and slightly out for balance; the s10 take is a wide shot with the woman small in frame and a calm closed mouth; the s41 take holds clear dark eyes with small natural highlights through the last second. Because WAN takes are very still, nine of them (s03, s10, s13, s18, s21, s23, s27, s39, s41) get a slow centered 5 % push-in in assembly; s32 moves enough on its own. Earlier LTX retakes fixed weak motion/artifacts in s01, s11, s15, s30, s31, s37 and s41. Final clips: 31 LTX + 10 WAN (1024×576, 65 frames each).
-5. **Picture assembly** — every 65-frame clip is slowed to its frame-exact length, scaled to 1920×1080 with mild unsharp, concatenated (42 inputs), with a lower-gradient scrim, libass text, 0.45 s fade-in and 0.88 s fade-out; the end card is a still with a slow push-in. Final build: 370.9 s.
+   WAN keeps the face, hands, neck and pose natural in all eleven: the s03 take walks out with one arm low on the satchel and the free arm low and slightly out for balance; the s07 take keeps her head upright on a natural neck under the umbrella while the rain falls; the s10 take is a wide shot with the woman small in frame and a calm closed mouth; the s41 take holds clear dark eyes with small natural highlights through the last second. Because WAN takes are very still, ten of them (s03, s07, s10, s13, s18, s21, s23, s27, s39, s41) get a slow centered 5 % push-in in assembly; s32 moves enough on its own. Earlier LTX retakes fixed weak motion/artifacts in s01, s11, s15, s30, s31, s37 and s41. Final clips: 30 LTX + 11 WAN (1024×576, 65 frames each).
+5. **Picture assembly** — every 65-frame clip is slowed to its frame-exact length, scaled to 1920×1080 with mild unsharp, concatenated (42 inputs), with a lower-gradient scrim, libass text, 0.45 s fade-in and 0.88 s fade-out; the end card is a still with a slow push-in. Final build: 349.7 s (after the s07 retake).
 6. **Encode** — libx264 High@4.1 yuv420p CRF 17, 24 fps, 48-frame GOP; AAC 320 kbit/s 48 kHz stereo; `+faststart`; exact 5276 video frames, 219.833 s.
 
 ## Checks
 
 * `verify_video.py`: **17/17 checks pass** on the decoded final file (container, video/audio streams, 5276 frames, duration, faststart, size, full decode, EBU R128 loudness, true peak, per-shot motion, no dark shots, 37 lyric cues exact/ordered/no overlap, CJK font, end-card text present and timed).
-* Motion per shot: mean frame diff 0.496–2.477 (overall 1.17); no shot under 0.30; max frame diff 17.9 (no wild jump); mean luma 102.9–195.9. WAN shots: s03 0.97, s10 0.94, s13 0.61, s18 0.60, s21 1.02, s23 0.78, s27 0.54, s32 0.52, s39 0.78, s41 0.65.
+* Motion per shot: mean frame diff 0.496–2.477 (overall 1.15); no shot under 0.30; max frame diff 17.9 (no wild jump); mean luma 102.9–195.9. WAN shots: s03 0.97, s07 0.83, s10 0.94, s13 0.61, s18 0.60, s21 1.02, s23 0.78, s27 0.54, s32 0.52, s39 0.78, s41 0.65.
 * Text: 37 lyric cues match the approved lyric text exactly, ordered, no overlap, in range (19.00–212.40 s); end-card title, line, gold 「新年快乐， 2027！」 and credit all present and inside 214.10–219.25 s.
-* Visual review: contact sheets of all 42 segments; final-MP4 frame strips of s03 (12.8–18.9 s), s10 (46.3–51.0 s), s21 (1:44–1:47), s41 (207.4–213.2 s, face crop through the last second) and the end card (214.3–219.2 s); text review sheets at title, lyrics and end card; WAN retake strips at 8 points per clip. All inspected; the defects named above are gone and all Chinese text is legible.
+* Visual review: contact sheets of all 42 segments; final-MP4 frame strips of s03 (12.8–18.9 s), s07 (30.9–35.0 s, with neck close-ups at 33.8–34.95 s), s10 (46.3–51.0 s), s21 (1:44–1:47), s41 (207.4–213.2 s, face crop through the last second) and the end card (214.3–219.2 s); text review sheets at title, lyrics and end card; WAN retake strips at 8–10 points per clip. All inspected; the defects named above are gone and all Chinese text is legible.
 
 ## Notes and limits
 
 * Nobody watched the finished film in real time with sound. Checks are measurement-based (decoded frames, loudness, frame-diff, subtitle parsing) plus sampled frames and text sheets; the user reviewed earlier builds and reported the specific defect ranges that were re-rendered.
-* The video clips are 65-frame model takes slowed to 3.75–6.4 s; motion is gentle rather than full character animation (no lip sync). The ten WAN takes are even gentler and use a slow 5 % push-in (nine of them).
+* The video clips are 65-frame model takes slowed to 3.75–6.4 s; motion is gentle rather than full character animation (no lip sync). The eleven WAN takes are even gentler and use a slow 5 % push-in (ten of them).
 * AI-generated imagery can still contain small drawing errors (hands, small props, background faces); see the QC frames in the project folder.
 * Lyric cue times are machine-aligned from Whisper word timestamps; a human listen is still the final test of sync and pronunciation.
-* This repo is master v1.0.0. The source project (scripts, stills, clips, QC, logs) stays in the local project folder `tools/minimax_music/video_ganxie_liunian/`; the film is distributed here as the release asset.
+* This repo is master v1.1.0 (current); v1.0.0 stays as an earlier release. The source project (scripts, stills, clips, QC, logs) stays in the local project folder `tools/minimax_music/video_ganxie_liunian/`; the film is distributed here as the release asset.
