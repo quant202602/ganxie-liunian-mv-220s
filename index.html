@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>感谢流年 · 手绘风动画音乐视频</title>
+<meta name="description" content="《感谢流年》 hand-painted animated music video · 3:40 · 1920×1080 · Mandarin with burned-in Chinese lyrics">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #17110d; color: #e6ddd4; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 16px 14px; min-height: 100vh;
+    font: 14px/1.5 -apple-system, "Segoe UI", "Noto Sans", "Noto Sans CJK SC", sans-serif;
+  }
+  h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .08em; color: #e9c9a8; }
+  .frame { display: flex; align-items: center; justify-content: center; min-height: 0; width: 100%; }
+  video {
+    max-height: calc(100vh - 110px); max-width: 100%;
+    background: #000; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,.65);
+  }
+  p { margin: 0; font-size: 12px; color: #8d7f73; text-align: center; }
+  a { color: #c8b29c; }
+</style>
+</head>
+<body>
+  <h1>感谢流年 · 手绘风动画音乐视频</h1>
+  <div class="frame">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg"
+           src="https://github.com/quant202602/ganxie-liunian-mv-220s/releases/latest/download/ganxie_liunian_mv_1080p.mp4"></video>
+  </div>
+  <p>《感谢流年》 · 1920×1080 · 3:39.8 · 中文歌词字幕 · 影像与音乐由 AI 生成 · <a href="https://github.com/quant202602/ganxie-liunian-mv-220s">README and notes</a></p>
+</body>
+</html>
